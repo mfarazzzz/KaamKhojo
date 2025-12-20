@@ -1,0 +1,9 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/page": "app/page.js",
+  "/connect/page": "app/connect/page.js",
+  "/post-job/page": "app/post-job/page.js",
+  "/learning/page": "app/learning/page.js",
+  "/freelance/page": "app/freelance/page.js",
+  "/login/page": "app/login/page.js"
+}

@@ -1,0 +1,59 @@
+# 🚀 KaamKhojo — Job Marketplace Platform (Next.js)
+
+KaamKhojo is a modern job-marketplace UI built using **Next.js App Router**, **TailwindCSS**, and **TypeScript**, designed as a scalable foundation for a full-stack recruitment platform.
+
+This version (**V1.1**) is primarily a **frontend-focused build** ready for further integration with authentication, databases (Supabase), and dashboards.
+
+---
+
+## ✨ Features (Current Build)
+
+### 🖥 Frontend UI
+- Modern landing page layout
+- Job listings UI
+- Candidate & Company sections (UI only)
+- Cards, filters, hero sections
+
+### 🎨 Styling & UI
+- TailwindCSS
+- Responsive pages
+- Lucide Icons
+- Typography presets
+
+### ⚙️ Developer Setup
+- App Router structure
+- TypeScript enabled
+- ESLint + Type-checking
+- Zustand installed (for future global state)
+
+### 🧱 Tech Stack
+| Layer | Technology |
+|-------|------------|
+| Framework | **Next.js 14+ (App Router)** |
+| Language | TypeScript |
+| Styling | TailwindCSS |
+| UI Icons | Lucide-React |
+| Utility | date-fns, clsx |
+| State Mgmt | Zustand |
+| Deployment | Vercel-Ready |
+| Type Tools | @types/*, ESLint |
+
+---
+
+## 🚧 What’s Missing (Full-Stack View)
+
+This build DOES **NOT** yet include:
+
+❌ Authentication (no login/signup)  
+❌ Database models (no Supabase / Prisma)  
+❌ CRUD for jobs, users, companies  
+❌ Protected routes / permissions  
+❌ Admin dashboards  
+❌ API endpoints  
+
+These can be added progressively.
+
+---
+
+## 🗃 Folder Structure
+
