@@ -45,8 +45,15 @@ const Header: React.FC<HeaderProps> = ({ currentPage, onPageChange }) => {
    * When real auth returns, just replace these:
    * const { user, isAuthenticated, logout } = useAuthStore();
    */
-  const user: AppUser | null = null;
-  const isAuthenticated = false;
+ type AppUser = {
+  type?: string;   // "admin" | "writer" | etc
+  name?: string;
+  email?: string;
+};
+
+const user: AppUser | null = null;
+const isAuthenticated = false;
+
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
