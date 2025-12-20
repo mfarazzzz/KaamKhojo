@@ -1,130 +1,169 @@
-    {/* Status Overview */}
-    <div className="p-6 border-b border-gray-200 bg-gray-50">
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+"use client";
+import React, { useState } from "react";
+import {
+  FileText,
+  Clock,
+  CheckCircle,
+  XCircle,
+  Eye,
+  Calendar,
+  Building,
+  MapPin,
+} from "lucide-react";
+
+type Status =
+  | "applied"
+  | "under-review"
+  | "shortlisted"
+  | "interview-scheduled"
+  | "rejected"
+  | "hired";
+
+interface Application {
+  id: string;
+  jobId: string;
+  jobTitle: string;
+  company: string;
+  location: string;
+  appliedDate: Date;
+  status: Status;
+  lastUpdate: Date;
+  notes?: string;
+}
+
+const statusConfig: Record<
+  Status,
+  { icon: any; color: string; bg: string; label: string }
+> = {
+  applied: {
+    icon: FileText,
+    color: "text-blue-600",
+    bg: "bg-blue-100",
+    label: "Applied",
+  },
+  "under-review": {
+    icon: Clock,
+    color: "text-yellow-600",
+    bg: "bg-yellow-100",
+    label: "Under Review",
+  },
+  shortlisted: {
+    icon: CheckCircle,
+    color: "text-green-600",
+    bg: "bg-green-100",
+    label: "Shortlisted",
+  },
+  "interview-scheduled": {
+    icon: Calendar,
+    color: "text-purple-600",
+    bg: "bg-purple-100",
+    label: "Interview Scheduled",
+  },
+  rejected: {
+    icon: XCircle,
+    color: "text-red-600",
+    bg: "bg-red-100",
+    label: "Rejected",
+  },
+  hired: {
+    icon: CheckCircle,
+    color: "text-green-600",
+    bg: "bg-green-100",
+    label: "Hired",
+  },
+};
+
+const ApplicationTracker: React.FC = () => {
+  const [applications] = useState<Application[]>([
+    {
+      id: "1",
+      jobId: "1",
+      jobTitle: "Senior Software Engineer",
+      company: "TechCorp India",
+      location: "Bangalore, Karnataka",
+      appliedDate: new Date(),
+      status: "under-review",
+      lastUpdate: new Date(),
+      notes: "Application submitted with portfolio",
+    },
+  ]);
+
+  const [selectedStatus, setSelectedStatus] = useState<string>("all");
+
+  const filteredApplications =
+    selectedStatus === "all"
+      ? applications
+      : applications.filter((app) => app.status === selectedStatus);
+
+  const getStatusCounts = (): Record<string, number> => {
+    const counts = applications.reduce((acc, app) => {
+      acc[app.status] = (acc[app.status] ?? 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+
+    return {
+      total: applications.length,
+      ...counts,
+    };
+  };
+
+  const statusCounts = getStatusCounts();
+
+  return (
+    <div className="max-w-6xl mx-auto p-6">
+      <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+        <FileText className="h-6 w-6 text-blue-600" />
+        Application Tracker
+      </h2>
+
+      {/* Status Overview */}
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-6">
         <div
           onClick={() => setSelectedStatus("all")}
-          className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
+          className={`p-4 border-2 rounded-lg cursor-pointer text-center ${
             selectedStatus === "all"
               ? "border-blue-500 bg-blue-50"
               : "border-gray-200 bg-white hover:border-gray-300"
           }`}
         >
-          <div className="text-center">
-            <div className="text-2xl font-bold text-gray-900">
-              {statusCounts.total}
-            </div>
-            <div className="text-sm text-gray-600">Total</div>
-          </div>
+          <p className="text-2xl font-bold">{statusCounts.total}</p>
+          <p className="text-sm text-gray-500">Total</p>
         </div>
 
         {Object.entries(statusConfig).map(([status, config]) => (
           <div
             key={status}
             onClick={() => setSelectedStatus(status)}
-            className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
+            className={`p-4 border-2 rounded-lg cursor-pointer text-center ${
               selectedStatus === status
-                ? `${config.bg} ${config.bg.replace("bg-", "border-")}`
+                ? `${config.bg} ${config.color}`
                 : "border-gray-200 bg-white hover:border-gray-300"
             }`}
           >
-            <div className="text-center">
-              <div className="text-2xl font-bold text-gray-900">
-                {statusCounts[status] ?? 0}
-              </div>
-              <div className="text-sm text-gray-600">{config.label}</div>
-            </div>
+            <p className="text-2xl font-bold">
+              {statusCounts[status] ?? 0}
+            </p>
+            <p className="text-sm text-gray-500">{config.label}</p>
           </div>
         ))}
       </div>
+
+      {/* Results */}
+      <div>
+        {filteredApplications.length === 0 ? (
+          <div className="text-center p-6 text-gray-500">
+            No applications found.
+          </div>
+        ) : (
+          filteredApplications.map((app) => (
+            <div key={app.id} className="p-4 border rounded mb-3">
+              <p className="font-semibold">{app.jobTitle}</p>
+            </div>
+          ))
+        )}
+      </div>
     </div>
+  );
+};
 
-    {/* Applications List */}
-    <div className="p-6">
-      {filteredApplications.length === 0 ? (
-        <div className="text-center py-12">
-          <FileText className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">
-            {selectedStatus === "all"
-              ? "No Applications Yet"
-              : `No ${
-                  statusConfig[selectedStatus as keyof typeof statusConfig]
-                    ?.label
-                } Applications`}
-          </h3>
-          <p className="text-gray-600">
-            {selectedStatus === "all"
-              ? "Start applying to jobs to track your applications here"
-              : "No applications with this status found"}
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {filteredApplications.map((application) => {
-            const cfg = statusConfig[application.status];
-            const StatusIcon = cfg.icon;
-
-            return (
-              <div
-                key={application.id}
-                className="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow"
-              >
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-lg font-semibold text-gray-900">
-                        {application.jobTitle}
-                      </h3>
-                      <span
-                        className={`flex items-center px-3 py-1 rounded-full text-sm font-medium ${cfg.bg} ${cfg.color}`}
-                      >
-                        <StatusIcon className="h-4 w-4 mr-1" />
-                        {cfg.label}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-6 text-sm text-gray-600 mb-3">
-                      <div className="flex items-center">
-                        <Building className="h-4 w-4 mr-1" />
-                        {application.company}
-                      </div>
-                      <div className="flex items-center">
-                        <MapPin className="h-4 w-4 mr-1" />
-                        {application.location}
-                      </div>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-4 text-sm text-gray-600">
-                      <div>
-                        <span className="font-medium">Applied:</span>{" "}
-                        {formatDate(application.appliedDate)}
-                      </div>
-                      <div>
-                        <span className="font-medium">Last Update:</span>{" "}
-                        {formatDate(application.lastUpdate)}
-                      </div>
-                    </div>
-
-                    {application.notes && (
-                      <div className="mt-3 p-3 bg-gray-50 rounded-lg">
-                        <p className="text-sm text-gray-700">
-                          {application.notes}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex gap-2 ml-4">
-                    <button className="flex items-center px-3 py-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors text-sm">
-                      <Eye className="h-4 w-4 mr-1" />
-                      View Job
-                    </button>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  </div>
-</div>
+export default ApplicationTracker;
