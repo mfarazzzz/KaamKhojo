@@ -19,21 +19,25 @@ const UserProfile: React.FC = () => {
   });
 
   const handleSave = () => {
-    updateProfile({
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      profile: {
-        ...user?.profile,
-        location: formData.location,
-        experience: formData.experience,
-        skills: formData.skills.split(',').map(s => s.trim()).filter(Boolean),
-        education: formData.education,
-        bio: formData.bio
-      }
-    });
-    setIsEditing(false);
-  };
+  updateProfile({
+    name: formData.name,
+    email: formData.email,
+    phone: formData.phone,
+    profile: {
+      ...user?.profile,
+      location: formData.location,
+      experience: formData.experience,
+      skills: formData.skills
+        .split(",")
+        .map((s: string) => s.trim())
+        .filter((s: string) => Boolean(s)),
+      education: formData.education,
+      bio: formData.bio
+    }
+  });
+  setIsEditing(false);
+};
+
 
   const handleCancel = () => {
     setFormData({
